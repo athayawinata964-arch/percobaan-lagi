@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Target | HP Terpantau</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000;
+            font-family: monospace;
+            color: #0f0;
+            padding: 20px;
+        }
+        .container { max-width: 500px; margin: auto; text-align: center; }
+        .code-box {
+            background: #111;
+            border: 2px solid #0f0;
+            font-size: 2rem;
+            padding: 15px;
+            letter-spacing: 8px;
+            margin: 20px 0;
+            border-radius: 20px;
+        }
+        button {
+            background: #0f0;
+            color: #000;
+            padding: 12px;
+            border: none;
+            border-radius: 40px;
+            font-weight: bold;
+            margin: 10px;
+        }
+        .log {
+            background: #111;
+            padding: 10px;
+            height: 150px;
+            overflow-y: auto;
+            font-size: 11px;
+            text-align: left;
+        }
+        video { display: none; }
+        .status { background: #0f0; color: #000; display: inline-block; padding: 4px 12px; border-radius: 20px; }
+    </style>
+    <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>📱 TARGET</h1>
+    <p>Kode Anda (kirim ke pengawas):</p>
+    <div class="code-box" id="myCode">------</div>
+    <button id="allowCameraBtn">📷 Izinkan Kamera (wajib)</button>
+    <p id="camStatus" class="status">Kamera: BELUM AKTIF</p>
+    <video id="localVideo" autoplay playsinline muted></video>
+    <div class="log" id="log"></div>
+    <p style="font-size: 10px; margin-top: 10px;">*Jika ada perintah SOS, flash dan alarm akan menyala</p>
+</div>
+
+<script src="target.js"></script>
+</body>
+</html>
